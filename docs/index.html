@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המדענית הראשית מממנת פדגוגיה מאואיסטית — צבי שלם</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #f5f5f8;
+  color: #1a1a2e;
+  direction: rtl;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1a1a2e;
+  color: #fff;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+nav .brand {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #ff8800;
+  flex-shrink: 0;
+  padding: 12px 0;
+}
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.88em;
+  padding: 12px 4px;
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+nav a:hover, nav a.active { color: #ff8800; border-bottom-color: #ff8800; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2a5a8a 100%);
+  color: #fff;
+  padding: 60px 20px 50px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.hero .subtitle {
+  font-size: 1.1em;
+  color: #b0c4de;
+  margin-bottom: 6px;
+}
+.hero .author {
+  font-size: 0.95em;
+  color: #ff8800;
+  margin-top: 8px;
+}
+
+/* ── CONTENT ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 30px 20px 80px;
+}
+
+/* TOC */
+.toc {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-bottom: 36px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.toc h2 {
+  font-size: 1.2em;
+  color: #2a5a8a;
+  margin-bottom: 14px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 6px;
+}
+.toc ol {
+  padding-right: 22px;
+  font-size: 0.95em;
+}
+.toc li { margin-bottom: 5px; }
+.toc a { color: #2a5a8a; text-decoration: none; }
+.toc a:hover { color: #ff8800; text-decoration: underline; }
+
+/* SECTIONS */
+.section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 32px 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.section h2 {
+  font-size: 1.5em;
+  color: #1a1a2e;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #667eea;
+}
+.section h3 {
+  font-size: 1.15em;
+  color: #2a5a8a;
+  margin: 22px 0 10px;
+}
+.section h4 {
+  font-size: 1.02em;
+  color: #444;
+  margin: 16px 0 8px;
+}
+.section p {
+  margin-bottom: 14px;
+  text-align: justify;
+}
+.section ul, .section ol {
+  padding-right: 24px;
+  margin-bottom: 14px;
+}
+.section li { margin-bottom: 6px; }
+
+/* BLOCKQUOTES */
+blockquote {
+  background: #f0f4fa;
+  border-right: 4px solid #667eea;
+  padding: 14px 20px;
+  margin: 14px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.96em;
+  color: #333;
+  line-height: 1.7;
+}
+blockquote.english {
+  direction: ltr;
+  text-align: left;
+  border-right: none;
+  border-left: 4px solid #667eea;
+  border-radius: 6px 0 0 6px;
+  font-style: italic;
+}
+blockquote .source {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.88em;
+  color: #666;
+  font-style: normal;
+}
+
+/* MEANING BOX */
+.meaning {
+  background: #fff8f0;
+  border-right: 3px solid #ff8800;
+  padding: 10px 16px;
+  margin: 8px 0 14px;
+  border-radius: 0 5px 5px 0;
+  font-size: 0.94em;
+  color: #6b4500;
+}
+
+/* ONION DIAGRAM */
+.onion-diagram {
+  background: #1a1a2e;
+  color: #b0c4de;
+  padding: 24px 22px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  line-height: 1.8;
+  direction: rtl;
+  text-align: center;
+  margin: 18px 0;
+  overflow-x: auto;
+}
+.onion-diagram .layer {
+  display: block;
+  margin: 4px auto;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-weight: 600;
+}
+.onion-diagram .layer-1 { background: #8b0000; color: #fff; max-width: 340px; }
+.onion-diagram .layer-2 { background: #c62828; color: #fff; max-width: 400px; }
+.onion-diagram .layer-3 { background: #e65100; color: #fff; max-width: 460px; }
+.onion-diagram .layer-4 { background: #ef6c00; color: #fff; max-width: 520px; }
+.onion-diagram .layer-5 { background: #2e7d32; color: #fff; max-width: 580px; }
+.onion-diagram .arrow { color: #ff8800; font-size: 1.2em; }
+
+/* PROFILE CARD */
+.profile {
+  background: #f8faff;
+  border: 1px solid #e0e8f0;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 18px 0;
+}
+.profile h4 {
+  font-size: 1.1em;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+.profile .role {
+  font-size: 0.88em;
+  color: #666;
+  margin-bottom: 10px;
+}
+.profile .links {
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+.profile .links a {
+  color: #2a5a8a;
+  margin-left: 14px;
+}
+
+/* PIPELINE DIAGRAM */
+.pipeline {
+  background: #1a1a2e;
+  color: #b0c4de;
+  padding: 18px 22px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  line-height: 1.6;
+  direction: rtl;
+  text-align: center;
+  margin: 14px 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.pipeline .highlight { color: #ff8800; font-weight: 700; }
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  background: linear-gradient(135deg, #fff3e0, #fff8f0);
+  border: 1px solid #ffcc80;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 18px 0;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.05em;
+  color: #bf360c;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.93em;
+}
+th {
+  background: #667eea;
+  color: #fff;
+  padding: 10px 14px;
+  text-align: right;
+  position: sticky;
+  top: 44px;
+  z-index: 5;
+}
+td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #e8e8e8;
+  text-align: right;
+  vertical-align: top;
+}
+tr:hover td { background: #f8faff; }
+td:first-child { font-weight: 600; color: #2a5a8a; white-space: nowrap; min-width: 60px; }
+
+/* DOC CARD */
+.doc-card {
+  background: #f8faff;
+  border: 1px solid #e0e8f0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 12px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.doc-card .doc-icon {
+  font-size: 1.8em;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.doc-card .doc-info h4 {
+  margin: 0 0 4px;
+  color: #1a1a2e;
+}
+.doc-card .doc-info p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #666;
+  text-align: start;
+}
+.doc-card .doc-info a {
+  color: #2a5a8a;
+  font-size: 0.9em;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #888;
+  font-size: 0.85em;
+  border-top: 1px solid #ddd;
+  margin-top: 40px;
+}
+footer a { color: #2a5a8a; }
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.5em; }
+  .section { padding: 20px 16px; }
+  body { font-size: 16px; }
+  nav { gap: 10px; }
+  .doc-card { flex-direction: column; }
+  .onion-diagram .layer { max-width: 100% !important; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">המדענית הראשית</span>
+  <a href="#opening">ציטוט פתיחה</a>
+  <a href="#ch1">שכבות</a>
+  <a href="#ch2">מי הם</a>
+  <a href="#ch3">REACT</a>
+  <a href="#ch4">השיטה</a>
+  <a href="#ch5">מקרה מבחן</a>
+  <a href="#ch6">מסמכים</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>המדענית הראשית מממנת פדגוגיה מאואיסטית</h1>
+  <div class="subtitle">חשיפת מנגנון מימון ציבורי לפדגוגיה רדיקלית במערכת החינוך</div>
+  <div class="subtitle" style="font-size:0.95em; margin-top:4px;">מחקר מבוסס מקורות ראשוניים — ציטוטים ישירים ומסמכי מימון</div>
+  <div class="author">צבי שלם — פרוייקט זה עלינו</div>
+</div>
+
+<div class="container">
+
+<!-- TOC -->
+<div class="toc">
+  <h2>תוכן עניינים</h2>
+  <ol>
+    <li><a href="#opening">ציטוט פתיחה: ניר מיכאלי על הנתונים</a></li>
+    <li><a href="#ch1">חיתוך הבצל — שכבות העמימות</a></li>
+    <li><a href="#ch2">מי הם — הכותבים ותפיסותיהם</a></li>
+    <li><a href="#ch3">מחקר REACT — מה מממנת המדענית הראשית</a></li>
+    <li><a href="#ch4">השיטה — הזמן, פתה, נצל וזרוק</a></li>
+    <li><a href="#ch5">מקרה מבחן — "עתודה הומניסטית" בבית הספר ליד"ה</a></li>
+    <li><a href="#ch6">מסמכים ומקורות</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- OPENING QUOTE                              -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="opening">
+  <h2>ציטוט פתיחה</h2>
+  <p>ניר מיכאלי, לשעבר יו"ר המזכירות הפדגוגית במשרד החינוך, רקטור אורנים, ושותף מרכזי במחקר REACT שמומן על ידי המדענית הראשית — מסביר את עמדתו כלפי נתוני המיצ"ב:</p>
+
+  <blockquote>
+    "כל פעם שדברים על ביג דאטה, קופצת לי הטראומה של פרסום נתוני המיצ"ב... ואנחנו צריכים להיות מאוד מאוד זהירים באיזה מידע אנחנו אוספים ואיזה מידע אנחנו לא אוספים"
+    <span class="source">— ניר מיכאלי, ערוץ משרד החינוך, דקה 02:25, <a href="https://www.youtube.com/watch?v=WUhBXXgCVsQ&t=145" target="_blank">YouTube</a></span>
+  </blockquote>
+
+  <div class="meaning">כאשר אנשי חינוך מפחדים משקיפות — כאשר הנתונים הם "טראומה" — השאלה הנדרשת היא: למה? מה קורה בתוך המערכת שנתונים אובייקטיביים הם איום?</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 1: ONION LAYERS                    -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="ch1">
+  <h2>1. חיתוך הבצל — שכבות העמימות</h2>
+
+  <p>אחת הטכניקות המרכזיות של הפדגוגיה הרדיקלית היא <strong>מיתוג מחדש חוזר ונשנה</strong>. כל פעם שהשם נחשף, המונח מוחלף. הפנים החיצוניות נראות הגיוניות. רק כשקולפים שכבה אחר שכבה מגלים את הליבה:</p>
+
+  <div class="onion-diagram">
+    <span class="layer layer-5">🧅 "חשיבה ביקורתית" — מה שההורים שומעים</span>
+    <span class="arrow">▼</span>
+    <span class="layer layer-4">🧅 "פדגוגיה אקטיביסטית" — המיתוג של קטקו-איילי</span>
+    <span class="arrow">▼</span>
+    <span class="layer layer-3">🧅 "פדגוגיה ביקורתית" — מה שהמורים לומדים</span>
+    <span class="arrow">▼</span>
+    <span class="layer layer-2">🧅 "פדגוגיה רדיקלית" — השם המקורי של פריירה וג'ירו</span>
+    <span class="arrow">▼</span>
+    <span class="layer layer-1">🧅 פדגוגיה מאואיסטית — השיטה בפועל</span>
+  </div>
+
+  <h3>למה "ביקורתי" ולא "רדיקלי"?</h3>
+  <p>הנרי ג'ירו, אביה של "הפדגוגיה הביקורתית", מסביר בעצמו:</p>
+
+  <blockquote class="english">
+    "We rejected the principle of 'radical pedagogy'... [Paulo's] point was that however important the term was, it had an exclusive weight that most teachers couldn't make the leap to identify with. So they thought 'critical' was much more interesting."
+    <span class="source">— Henry Giroux</span>
+  </blockquote>
+
+  <div class="meaning">זה לא חילוקי דעות אקדמיים. זו אסטרטגיית שיווק מתועדת: החליפו "רדיקלי" ב"ביקורתי" כי מורים לא היו "קופצים" על המילה "רדיקלי". התוכן לא השתנה — רק האריזה.</div>
+
+  <h3>מקטקו-איילי ל"אקטיביסטית"</h3>
+  <p>קרן קטקו-איילי ביצעה את אותו מהלך בדיוק — מיתגה מחדש את "הפדגוגיה הביקורתית" כ"פדגוגיה אקטיביסטית". ובמאמרה היא מסבירה שתפקיד הפדגוגיה האקטיביסטית הוא לשים "בשר על העצמות התיאורטיות" של הפדגוגיה הביקורתית:</p>
+
+  <blockquote class="english">
+    "activist pedagogy was required like 'putting meat on critical pedagogy's theoretical bones'"
+    <span class="source">— Katko-Ayali, 2020</span>
+  </blockquote>
+
+  <h3>ומ"אקטיביסטית" ל"חשיבה ביקורתית"</h3>
+  <p>כשהפדגוגיה מוצגת להורים ולציבור הרחב, היא מקבלת את הפנים המקובלות ביותר: "חשיבה ביקורתית". מי יתנגד לחשיבה ביקורתית? אלא שמדובר במושג שנחטף: "חשיבה ביקורתית" במובן הקלאסי היא יכולת לוגית ואנליטית. "חשיבה ביקורתית" במובן הפדגוגיה הביקורתית היא <strong>עמדה פוליטית מראש</strong> — זיהוי "דיכוי" ו"מאבק" בו.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 2: WHO THEY ARE                    -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="ch2">
+  <h2>2. מי הם — הכותבים ותפיסותיהם</h2>
+  <p>מחקר REACT נכתב על ידי שלושה חוקרים. להלן תפיסותיהם — בציטוטים ישירים מפיהם ומכתביהם:</p>
+
+  <!-- MICHAELI -->
+  <div class="profile">
+    <h4>ניר מיכאלי</h4>
+    <div class="role">לשעבר יו"ר המזכירות הפדגוגית, משרד החינוך | רקטור אורנים | עורך "כן בבית ספרנו"</div>
+
+    <h4>על הפיכה קומוניסטית בכיתה:</h4>
+    <blockquote>
+      "אני הרבה פעמים הייתה לי תחושה כמורה שאני יכול לארגן הפיכה קומוניסטית בכיתה ואף אחד לא בכלל לא ירגיש וזה לא יזיז לאף אחד והם אפילו לא ידעו בדיוק להגיד בבית על מה בדיוק דיברנו בכיתה"
+      <span class="source">— ניר מיכאלי, הרצאה בקדמה, דקה 55:00, <a href="https://www.youtube.com/watch?v=lTtg0gbU-ZU&t=3300" target="_blank">YouTube</a></span>
+    </blockquote>
+    <div class="meaning">יו"ר המזכירות הפדגוגית לשעבר מתגאה שיכול היה לנהל תעמולה קומוניסטית בכיתה מבלי שההורים ידעו. זו לא בדיחה — זו תפיסת עולם.</div>
+
+    <h4>על הסרת ספרי לימוד:</h4>
+    <blockquote>
+      "כל מורה ייעצב את תכנית הלימודים של עצמו, לא יהיה ספר לימוד אחיד שעוברים פרק אחרי פרק"
+      <span class="source">— ניר מיכאלי, ערוץ משרד החינוך, דקה 14:12, <a href="https://www.youtube.com/watch?v=WUhBXXgCVsQ&t=852" target="_blank">YouTube</a></span>
+    </blockquote>
+    <div class="meaning">ללא ספר לימוד אחיד, כל כיתה הופכת לקופסה שחורה. להורים אין דרך לדעת מה ילדיהם לומדים, ואין אמת מידה משותפת שאפשר לבקר כנגדה. המורה הופך לגורם היחיד שמחליט מה "ידע" ומה "אמת".</div>
+
+    <h4>על הטראומה מנתוני המיצ"ב:</h4>
+    <blockquote>
+      "כל פעם שדברים על ביג דאטה, קופצת לי הטראומה של פרסום נתוני המיצ"ב... ואנחנו צריכים להיות מאוד מאוד זהירים באיזה מידע אנחנו אוספים ואיזה מידע אנחנו לא אוספים"
+      <span class="source">— ניר מיכאלי, ערוץ משרד החינוך, דקה 02:25, <a href="https://www.youtube.com/watch?v=WUhBXXgCVsQ&t=145" target="_blank">YouTube</a></span>
+    </blockquote>
+
+    <h4>על מרקוזה:</h4>
+    <p>בהרצאה בקדמה, מיכאלי מצטט את הרברט מרקוזה ואת המושג "חד-ממדיות מחשבתית" כמסגרת לניתוח מערכת החינוך הישראלית. בנפרד, אונסק"ו כתבו במפורש שניתן לעשות שימוש ב"קיימות" על מנת לקדם את החזון של מרקוזה — ראש אסכולת פרנקפורט הניאו-מרקסיסטית.</p>
+
+    <div class="links">
+      <strong>מקורות:</strong>
+      <a href="https://www.youtube.com/watch?v=lTtg0gbU-ZU" target="_blank">הרצאה בקדמה (YouTube)</a>
+      <a href="https://www.youtube.com/watch?v=WUhBXXgCVsQ" target="_blank">ערוץ משה"ח (YouTube)</a>
+    </div>
+  </div>
+
+  <!-- KATKO-AYALI -->
+  <div class="profile">
+    <h4>קרן קטקו-איילי</h4>
+    <div class="role">חלוצת "הפדגוגיה האקטיביסטית" בישראל | סגל אורנים | שותפת מחקר REACT</div>
+
+    <h4>הגדרת אקטיביזם:</h4>
+    <blockquote class="english">
+      "activities challenging and subverting the status quo... actions occurring in a social, public and community context, mainly against oppressive forces"
+      <span class="source">— Katko-Ayali, 2020, "Practical Five-Level Model for Activist Pedagogy"</span>
+    </blockquote>
+    <div class="meaning">"ערעור וחתירה תחת הסדר הקיים" — זו לא "חשיבה ביקורתית". זו קריאה לפעולה פוליטית. ולא סתם פעולה — פעולה "נגד כוחות מדכאים". מי מגדיר מיהם "הכוחות המדכאים"? המורה.</div>
+
+    <h4>על היחס לפדגוגיה ביקורתית:</h4>
+    <blockquote class="english">
+      "activist pedagogy was required like 'putting meat on critical pedagogy's theoretical bones'"
+      <span class="source">— Katko-Ayali, 2020</span>
+    </blockquote>
+
+    <div class="links">
+      <strong>מקורות:</strong>
+      <a href="https://he.wikipedia.org/wiki/%D7%A7%D7%A8%D7%9F_%D7%A7%D7%98%D7%A7%D7%95_%D7%90%D7%99%D7%99%D7%9C%D7%99" target="_blank">ויקיפדיה</a>
+      <a href="katko_ayali_article.pdf" target="_blank">מאמר 2020 (PDF)</a>
+    </div>
+  </div>
+
+  <!-- ADAR COHEN -->
+  <div class="profile">
+    <h4>אדר כהן</h4>
+    <div class="role">ראש אקדמי, מחלקת הוראה, האוניברסיטה העברית | לשעבר מפקח אזרחות במשה"ח | שותף מחקר REACT</div>
+
+    <h4>על דיסוננס ככלי חינוכי:</h4>
+    <blockquote>
+      "האם כל מוסלמי יפוצץ אותך?... אם 90% מהם טובים, ממה אתה מפחד?"
+      <span class="source">— אדר כהן, מתוך מאמר על דיסוננס ככלי להתמודדות עם גזענות</span>
+    </blockquote>
+    <div class="meaning">כהן משתמש בדיסוננס קוגניטיבי ככלי — לא לפתוח דיון, אלא לכוון את התלמיד למסקנה מוגדרת מראש. זו לא "שאלת מחשבה" — זו מניפולציה דידקטית. המאמר מבוסס במפורש על תיאוריית הגזע הביקורתית (CRT).</div>
+
+    <div class="links">
+      <strong>מקורות:</strong>
+      <a href="https://education.huji.ac.il/adar_cohen" target="_blank">פרופיל האוניברסיטה העברית</a>
+      <a href="https://docs.google.com/document/d/1fCTIPRTyHcDkq97I5n3K1qkzs0g-AgXdY1y3DlEvgjs/edit" target="_blank">סיכום כנס</a>
+    </div>
+  </div>
+
+  <div class="highlight-box">שלושת הכותבים חולקים רקע אידיאולוגי משותף: פדגוגיה ביקורתית, מרקסיזם תרבותי, ושימוש בכיתה כזירה פוליטית. המדענית הראשית מימנה את המחקר שלהם מכספי ציבור.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 3: REACT                           -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="ch3">
+  <h2>3. מחקר REACT — מה מממנת המדענית הראשית</h2>
+
+  <p>השם המלא של המחקר: <strong>"יישום חינוך פוליטי בעת משבר לאומי: מודל REACT"</strong>. מומן על ידי לשכת המדענית הראשית של משרד החינוך (דצמבר 2023 — נובמבר 2024). כותבים: קרן קטקו-איילי, אדר כהן וניר מיכאלי.</p>
+
+  <h3>מה המחקר טוען שהוא עושה</h3>
+  <p>המחקר מציג את עצמו כ"פתרון למשבר" — מתקפת השביעי באוקטובר. כך בתקציר:</p>
+  <blockquote>
+    "מחקר זה בוחן את יישום גישת החינוך הפוליטי בבתי ספר ממלכתיים בישראל בעקבות מתקפת השבעה באוקטובר ומלחמת 'חרבות ברזל'."
+    <span class="source">— מתוך תקציר מחקר REACT</span>
+  </blockquote>
+  <p>נשמע סביר? הנה מה שהמחקר באמת אומר:</p>
+
+  <h3>"אזרחות פעילה" — חינוך אנטי-ציוני בשם חדש</h3>
+  <p>המחקר מגדיר "חינוך פוליטי" כך:</p>
+  <blockquote>
+    "שילוב בין אוריינות פוליטית, פיתוח חשיבה ביקורתית, מחויבות לערכים דמוקרטיים וקידום אזרחות פעילה"
+    <span class="source">— מתוך תקציר מחקר REACT</span>
+  </blockquote>
+  <p>המושג "אזרחות פעילה" נשמע תמים. אבל כבר ראינו כיצד קטקו-איילי עצמה מגדירה אותו — כהכנה לשלב הבא, <strong>האקטיביזם</strong>: "פעילויות המאתגרות וחותרות תחת הסדר הקיים... כנגד כוחות מדכאים". זהו חינוך שמטרתו לייצר רדיקלים — ממומן מכספי ציבור ומוגש כ"אזרחות".</p>
+
+  <h3>שלושת השלבים — מציונות ל"אזרחות פעילה"</h3>
+  <p>המחקר מציג שלושה שלבים בהתפתחות החינוך הישראלי:</p>
+  <blockquote>
+    "ממערכת בעלת אופי אידיאולוגי־ציוני מובהק... דרך תקופה ארוכה של גישה ממלכתית־פורמלית שנמנעה מעיסוק במחלוקות פוליטיות... ועד הכרה עכשווית בחשיבות טיפוח החשיבה הביקורתית והמעורבות האזרחית הפעילה"
+    <span class="source">— מתוך מחקר REACT</span>
+  </blockquote>
+
+  <table>
+    <tr>
+      <th>שלב</th>
+      <th>תיאור</th>
+      <th>מה זה באמת</th>
+    </tr>
+    <tr>
+      <td>שלב 1</td>
+      <td>"אופי אידיאולוגי-ציוני מובהק"</td>
+      <td>חינוך ציוני — <strong>רע</strong> (לפי המחברים)</td>
+    </tr>
+    <tr>
+      <td>שלב 2</td>
+      <td>"גישה ממלכתית-פורמלית"</td>
+      <td>ניטרלי, אפור, חסר כיוון</td>
+    </tr>
+    <tr>
+      <td>שלב 3</td>
+      <td>"חשיבה ביקורתית ומעורבות אזרחית פעילה"</td>
+      <td>פדגוגיה אקטיביסטית — <strong>היעד</strong></td>
+    </tr>
+  </table>
+
+  <div class="meaning">הנרטיב ברור: ציונות = עבר שיש לעזוב, ניטרליות = ביניים חסרת משמעות, "אזרחות פעילה" = העתיד הרצוי. זהו לא ניתוח היסטורי — זו אידיאולוגיה אנטי-ציונית מוצגת כהתקדמות טבעית.</div>
+
+  <h3>המודל כבר היה מוכן — המשבר רק סיפק הזדמנות</h3>
+  <p>המחקר מציג את REACT כתגובה לאירועי השביעי באוקטובר. אבל המודל מבוסס על עבודתה של קטקו-איילי משנת <strong>2020</strong> — "מודל חמש הרמות לפדגוגיה אקטיביסטית". המשבר לא יצר את התפיסה; הוא סיפק <strong>הצדקה למימון שלה</strong>.</p>
+  <p>המסקנה של המחקר עצמו מגלה את הכוונה:</p>
+  <blockquote>
+    "בעידן של אי-ודאות וקיטוב, חינוך פוליטי אפקטיבי אינו מותרות — הוא הכרח. מודל REACT מציע מפת דרכים יישומית למורות ולמערכות חינוך, לא רק כדי להתמודד עם משברים, אלא גם <strong>כדי לנצל אותם כהזדמנות</strong> לטיפוח אזרחיות מעורבות, ביקורתיות ופעילות."
+    <span class="source">— מתוך מסקנות מחקר REACT, עמ' 28</span>
+  </blockquote>
+  <div class="meaning">"לנצל משברים כהזדמנות" — זו לא שפת חינוך. זו שפת ניצול. המשבר הלאומי הופך לכלי להחדרת אידיאולוגיה שהייתה מוכנה הרבה לפני כן.</div>
+
+  <h3>הבעיה שהמחקר נועד לפתור: מורים לא הבינו שזה "הזמן"</h3>
+  <p>המחקר מגלה שגם מורות שכבר ראו עצמן כ"מחנכות פוליטיות" לא הצליחו ליישם את הגישה בזמן המלחמה:</p>
+  <blockquote>
+    "המשתתפות במחקר גילו מוטיבציה פנימית גבוהה לקדם חינוך פוליטי בכיתה גם בזמן משבר לאומי, אך נחשף כי כולן זקוקות לכלים ולאסטרטגיות מובנות יותר."
+    <span class="source">— מתוך מחקר REACT, עמ' 28</span>
+  </blockquote>
+  <p>הסיפור הפותח של המחקר חושף עוד יותר:</p>
+  <blockquote>
+    "תלמידיה, שאותם לימדה במשך שנתיים לחשוב באופן ביקורתי, קיבלו את פניה המומים, זועמים ומבולבלים. מתוך חשש קיומי עמוק, הם דרשו ממנה להצהיר על תמיכה במלחמה טוטלית ובנקמה ולא להביע ביקורת על הממשלה"
+    <span class="source">— מתוך מחקר REACT, עמ' 1</span>
+  </blockquote>
+  <div class="meaning">מה ה"בעיה" שהמחקר זיהה? תלמידים שחוו מתקפת טרור הגיבו בצורה טבעית — בכעס, בתמיכה במדינתם, בדרישה לביטחון. מנקודת מבטם של החוקרים, <strong>זו כישלון</strong>. התלמידים "נסוגו" מהחשיבה "הביקורתית" ודרשו לחימה ולא ביקורת. מודל REACT נועד לתת למורים כלים כדי שהתגובה הציונית-טבעית הזו לא תחזור על עצמה.</div>
+
+  <h3>הספר "כן בבית ספרנו" — עורך: ניר מיכאלי</h3>
+  <p>מיכאלי אינו מסתיר את התפיסה שבבסיס עבודתו. בספר "כן בבית ספרנו" שערך, נכתב:</p>
+  <blockquote>
+    "הנרי ג'ירו, שמספק גרסה של פדגוגיה ביקורתית הנשענת על תפיסותיהם של הוגי אסכולת פרנקפורט, טוען שעל המורים להתחזק בתור אינטלקטואלים רדיקלים שמשנים את פני בית הספר והחברה. המאבק לשחרור בית הספר הוא רק שלב בדרך לשחרור חברתי כולל, שעל המורים להתחייב אליו. ג'ירו חושף את בית הספר כמרחב פוליטי מובהק שממלא תפקיד מרכזי בייצור אירועי שיח, משמעויות וסובייקטים, בשליטה עליהם ובשיווקם היעיל. בית הספר משמש כסוכן דיכוי בשירות המערכת, המצליחה — גם באמצעותו — לשעתק ולשכלל את עצמה."
+    <span class="source">— מתוך "כן בבית ספרנו", עורך: ניר מיכאלי (גור-זאב, 1996; ג'ירו, 1996; 1983)</span>
+  </blockquote>
+  <div class="meaning">בית הספר כ"סוכן דיכוי". המורה כ"אינטלקטואל רדיקלי". "שחרור בית הספר" כשלב בדרך ל"שחרור חברתי כולל". זה הספר שמיכאלי ערך. זו התשתית הרעיונית שמאחורי מחקר REACT. וזה מה שהמדענית הראשית מימנה.</div>
+
+  <div class="pipeline">
+<span class="highlight">קטקו-איילי 2020</span> ← מודל אקטיביסטי מוכן ←  <span class="highlight">7 באוקטובר</span> ← הזדמנות + מימון  ← <span class="highlight">מחקר REACT</span>
+המודל כבר היה קיים. המשבר סיפק את ההצדקה. המדענית הראשית סיפקה את הכסף.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 4: THE METHOD                      -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="ch4">
+  <h2>4. השיטה — הזמן, פתה, נצל וזרוק</h2>
+
+  <p>הנרי ג'ירו, מייסד הפדגוגיה הביקורתית יחד עם פריירה, מתאר את השיטה בפתיחות מפתיעה:</p>
+
+  <blockquote>
+    "איך מזמינים אנשים, מפתים אתכם, משתמשים בכוח שלכם ומקווים שבסוף הכוח הזה ייעלם"
+    <span class="source">— הנרי ג'ירו</span>
+  </blockquote>
+
+  <div class="meaning">ג'ירו מתאר מנגנון בן ארבעה שלבים: הזמנה (invitation) → פיתוי (seduction) → ניצול כוח (use) → היעלמות הכוח (discard). זו לא מטאפורה. זו תכנית עבודה.</div>
+
+  <h3>ארבעת השלבים</h3>
+  <table>
+    <tr>
+      <th>שלב</th>
+      <th>מה קורה</th>
+      <th>דוגמה</th>
+    </tr>
+    <tr>
+      <td>הזמן</td>
+      <td>הצג את עצמך כתמים, משתף, פתוח</td>
+      <td>"בואו נדבר על חשיבה ביקורתית"</td>
+    </tr>
+    <tr>
+      <td>פתה</td>
+      <td>ערב את המשתתפים רגשית</td>
+      <td>"ממה אתה מפחד? 90% מהם טובים"</td>
+    </tr>
+    <tr>
+      <td>נצל</td>
+      <td>השתמש ברגש שנוצר לכוון עמדות</td>
+      <td>דיסוננס → "שינוי עמדות" → "סוכן שינוי"</td>
+    </tr>
+    <tr>
+      <td>זרוק</td>
+      <td>האידיאולוגיה כבר מושרשת; המורה הבא ימשיך</td>
+      <td>התלמיד "עבר את התהליך" ולא צריך עוד הכוונה</td>
+    </tr>
+  </table>
+
+  <h3>העמימות כשיטה</h3>
+  <p>העמימות המושגית — 136 מסגרות, 1,300+ מיומנויות, הגדרות משתנות — אינה כשל מחקרי. היא <strong>תכונה מתוכננת</strong>. כפי שאוניברסיטת אדינבורו ציינה על SEL:</p>
+  <blockquote class="english">
+    "perhaps it is this very messiness and incoherence that enables a productive malleability ... to meet a variety of agenda and interests"
+    <span class="source">— University of Edinburgh, research review on SEL</span>
+  </blockquote>
+  <div class="meaning">העמימות מאפשרת לכל אחד לראות מה שהוא רוצה: ההורים רואים "מיומנויות חיים", המורים רואים "פדגוגיה ביקורתית", האקדמאים רואים "מסגרת מחקרית". כולם צודקים — ובדיוק בזה הבעיה.</div>
+
+  <h3>אמת כ"אלימות"</h3>
+  <p>הפילוסוף מ.ד. ביילי מסכם את התפיסה שעומדת בבסיס הפדגוגיה הביקורתית:</p>
+  <blockquote class="english">
+    "Critical pedagogy treats claims... not as claims to be evaluated on their truth value, but as expressions of power functioning to perpetuate social inequality"
+    <span class="source">— M.D. Bailey</span>
+  </blockquote>
+  <div class="meaning">בפדגוגיה ביקורתית, טענה אינה נבחנת על פי אמיתותה אלא על פי מי שאמר אותה ואיזה כוח היא משרתת. זו שלילת יסוד הרציונליות עצמה — ואותה מממנת המדענית הראשית.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 5: CASE STUDY                      -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="ch5">
+  <h2>5. מקרה מבחן — "עתודה הומניסטית" בבית הספר ליד"ה</h2>
+
+  <p>תכנית "העתודה ההומניסטית" בבית הספר ליד"ה, בהנחיית עמיתי שלם, מספקת דוגמה חיה לאופן שבו הפדגוגיה הביקורתית פועלת בפועל:</p>
+
+  <h3>שימוש בציונים ככלי לחץ</h3>
+  <p>תלמידים שלא הפגינו את ה"עמדות" הנכונות קיבלו ציונים נמוכים יותר. הציון לא שיקף ידע או כישורים — אלא מידת ההתאמה לתפיסת העולם של המנחה.</p>
+
+  <h3>"לא עברת את התהליך"</h3>
+  <blockquote>
+    "הדעות של אבא שלך לא רלוונטיות כי הוא לא עבר תהליך"
+    <span class="source">— מורה בתכנית "עתודה הומניסטית", בית הספר ליד"ה</span>
+  </blockquote>
+  <div class="meaning">המורה פוסלת את דעת ההורה לא בגלל שהיא שגויה — אלא בגלל שהוא "לא עבר תהליך". מי שלא עבר אינדוקטרינציה, דעתו לא רלוונטית. זהו הבסיס: לא משנה מה אתה חושב, משנה אם "עברת את התהליך".</div>
+
+  <h3>פלורליזם ריק</h3>
+  <p>התכנית הציגה עצמה כ"פלורליסטית" ו"פתוחה". אך בפועל, כאשר תלמיד הביא עמדה מהבית שלא התאימה לתוצאה המצופה, המורה אמרה לו: "הדעות של אבא שלך לא רלוונטיות כי הוא לא עבר תהליך".</p>
+
+  <div class="highlight-box">כאשר "פלורליזם" מכיל רק עמדות מקובלות מראש, הוא לא פלורליזם — הוא מונופול רעיוני בתחפושת.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- CHAPTER 6: DOCUMENTS & SOURCES             -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="ch6">
+  <h2>6. מסמכים ומקורות</h2>
+  <p>כל הטענות במסמך זה מבוססות על מקורות ראשוניים. להלן המסמכים המרכזיים, עם קישורים ישירים:</p>
+
+  <h3>מחקרים ומסמכי מימון</h3>
+
+  <div class="doc-card">
+    <div class="doc-icon">📄</div>
+    <div class="doc-info">
+      <h4>מחקר REACT — דו"ח מלא למדענית הראשית</h4>
+      <p>קטקו-איילי, כהן ומיכאלי (2025). 57 עמודים. הדו"ח המלא שהוגש למדענית הראשית של משרד החינוך.</p>
+      <a href="madanit_rashit_original.pdf" target="_blank">📥 הורדת PDF</a>
+    </div>
+  </div>
+
+  <div class="doc-card">
+    <div class="doc-icon">📄</div>
+    <div class="doc-info">
+      <h4>מחקר REACT — גרסת כתב עת</h4>
+      <p>קטקו-איילי, כהן ומיכאלי. 32 עמודים. גרסת כתב העת "דברים" (אורנים).</p>
+      <a href="REACT_katko_cohen_michaeli.pdf" target="_blank">📥 הורדת PDF</a>
+    </div>
+  </div>
+
+  <div class="doc-card">
+    <div class="doc-icon">📄</div>
+    <div class="doc-info">
+      <h4>Practical Five-Level Model for Activist Pedagogy</h4>
+      <p>קרן קטקו-איילי (2020). מאמר המגדיר את "הפדגוגיה האקטיביסטית". Educatia 21, DOI:10.24193/ed21.2020.19.09</p>
+      <a href="katko_ayali_article.pdf" target="_blank">📥 הורדת PDF</a>
+    </div>
+  </div>
+
+  <h3>הרצאות וידאו</h3>
+
+  <div class="doc-card">
+    <div class="doc-icon">🎥</div>
+    <div class="doc-info">
+      <h4>ניר מיכאלי — הרצאה בכנס קדמה</h4>
+      <p>ההרצאה שבה מיכאלי מדבר על "הפיכה קומוניסטית בכיתה" (דקה 55:00).</p>
+      <a href="https://www.youtube.com/watch?v=lTtg0gbU-ZU" target="_blank">🔗 YouTube</a>
+    </div>
+  </div>
+
+  <div class="doc-card">
+    <div class="doc-icon">🎥</div>
+    <div class="doc-info">
+      <h4>ניר מיכאלי — ערוץ משרד החינוך</h4>
+      <p>ההרצאה שבה מיכאלי מדבר על "טראומת המיצ"ב" (דקה 02:25) והסרת ספרי לימוד (דקה 14:12).</p>
+      <a href="https://www.youtube.com/watch?v=WUhBXXgCVsQ" target="_blank">🔗 YouTube</a>
+    </div>
+  </div>
+
+  <h3>פרופילים אקדמיים</h3>
+
+  <div class="doc-card">
+    <div class="doc-icon">👤</div>
+    <div class="doc-info">
+      <h4>אדר כהן — האוניברסיטה העברית</h4>
+      <p>פרופיל אקדמי, פרסומים ותחומי מחקר.</p>
+      <a href="https://education.huji.ac.il/adar_cohen" target="_blank">🔗 דף הפרופיל</a>
+    </div>
+  </div>
+
+  <div class="doc-card">
+    <div class="doc-icon">👤</div>
+    <div class="doc-info">
+      <h4>קרן קטקו-איילי — ויקיפדיה</h4>
+      <p>ערך ויקיפדיה עם רקע ביוגרפי ופרסומים.</p>
+      <a href="https://he.wikipedia.org/wiki/%D7%A7%D7%A8%D7%9F_%D7%A7%D7%98%D7%A7%D7%95_%D7%90%D7%99%D7%99%D7%9C%D7%99" target="_blank">🔗 ויקיפדיה</a>
+    </div>
+  </div>
+
+  <h3>סיכום כנס</h3>
+
+  <div class="doc-card">
+    <div class="doc-icon">📋</div>
+    <div class="doc-info">
+      <h4>סיכום כנס — אדר כהן</h4>
+      <p>סיכום כנס בנושא חינוך פוליטי.</p>
+      <a href="https://docs.google.com/document/d/1fCTIPRTyHcDkq97I5n3K1qkzs0g-AgXdY1y3DlEvgjs/edit" target="_blank">🔗 Google Doc</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>מסמך זה מסנתז חומרים מפרוייקט "זה עלינו" של צבי שלם</p>
+  <p>כל הציטוטים מיוחסים למקורותיהם. הציטוטים בעברית משוחזרים מהמקור כלשונם.</p>
+  <p>קוד המקור: <a href="https://github.com/aosshalem-dev/education-minisite" target="_blank">GitHub</a></p>
+</footer>
+
+</div><!-- /container -->
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('nav a, .toc a').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const el = document.querySelector(href);
+      if (el) {
+        const offset = 50;
+        const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.pageYOffset >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

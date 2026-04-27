@@ -1,0 +1,69 @@
+# Education Minisite — "המדענית הראשית מממנת פדגוגיה מאואיסטית"
+
+## Content Abstract
+**Thesis:** Israel's Ministry of Education (Chief Scientist's office) is publicly funding ideologically-driven "activist pedagogy" — a rebranding chain from "radical pedagogy" → "critical pedagogy" → "activist pedagogy" → "critical thinking" → "active citizenship" — that treats Zionism as structural oppression and positions crises as opportunities for political mobilization.
+**Key findings:**
+- Three researchers (Michaeli, Katko-Ayali, Cohen) developed the REACT model, positioning post-October 7 pedagogical intervention as an opportunity to cultivate political activism
+- Giroux himself documented the rebranding strategy: "critical" was chosen because teachers couldn't identify with "radical"
+- REACT research explicitly frames national crises as "opportunities to leverage" for ideological change
+- Real-world case study: grading used as ideological compliance tool in classroom
+- All claims traced to primary sources (YouTube lectures with timestamps, academic papers, funding documents)
+**Evidence strength:** Primary source citations (their own words), institutional funding tracing, documented rebranding strategy
+**Role in cluster:** Proves the pedagogy penetration layer — traces how ideology enters teacher training via UNESCO/critical pedagogy. Without this, the pipeline from international frameworks to Israeli classrooms is speculation.
+**Key artifacts:**
+- `index.html` — Full research presentation (deployed at GitHub Pages)
+- Source PDFs in `docs/` — Primary documents for citation verification
+
+## Architecture
+- Single self-contained `index.html` (~25KB), RTL Hebrew
+- Same pattern as SEL + SHEFI minisites (/Users/zvishalem/persistent-team/projects/sel-research-site/)
+- Colors: navy #1a1a2e, blue #2a5a8a, accent #667eea, orange #ff8800, bg #f5f5f8
+- System fonts: Segoe UI, Tahoma, Arial
+- No build tools, no dependencies
+
+## Deployment
+- GitHub Pages: `aosshalem-dev/education-minisite`
+- Serve from `docs/` folder
+- `docs/index.html` = copy of root `index.html`
+- `docs/*.pdf` = source documents for linking
+
+## Content Rules
+- All quotes are primary source citations with attribution
+- External links: YouTube lectures, Google Doc transcripts, HUJI profiles
+- Internal PDF links: relative paths within `docs/`
+- Hebrew RTL default; English blocks use `class="english"` or `<bdo dir="ltr">`
+
+## File Structure
+```
+education-minisite/
+  index.html          ← working copy
+  CLAUDE.md           ← this file
+  docs/
+    index.html        ← GitHub Pages copy
+    *.pdf             ← source documents
+```
+
+## Related
+- Source draft: `Downloads/unesco_draft.txt`
+- Team memory: `teams/education/team.json`
+- Session state: `Downloads/education_minisite_session_state.md`
+
+## Cross-Project Interfaces
+
+### Produces
+- Site: https://aosshalem-dev.github.io/education-minisite/ — Maoist pedagogy / activist pedagogy research
+- Primary source citations (UNESCO, critical pedagogy) reusable by other research projects
+
+### Consumes
+- research-tools MCP servers for web research
+- core_lens pathology detection patterns (analytical framework)
+- Linked FROM דירוג_ערים research tab (inbound traffic)
+
+### Shared Infrastructure
+- GitHub Pages (aosshalem-dev/education-minisite)
+
+### Conceptual Links
+- Part of the research ecosystem alongside דירוג_ערים, progressive_rosetta_stone, israel_science_academy
+- Covers the pedagogy layer: how ideological content enters teacher training via UNESCO/critical pedagogy
+- Complements israel_science_academy which covers the SEL institutional pipeline
+- progressive_rosetta_stone provides the terminology mapping this site uses for source analysis
