@@ -1,5 +1,9 @@
 # Education Minisite — "המדענית הראשית מממנת פדגוגיה מאואיסטית"
 
+## Terminology: Chron
+
+When Zvi says `Chron`, he means the one-minute Python scheduler/checker process for reminders and scheduled deliveries: the loop that checks due `pending_actions`, daily digests, and reminder jobs, then fires Telegram/email actions. Treat `Chron` as the agreed name for that per-minute reminders scheduler; do not confuse it with general chronology or calendar events.
+
 ## Content Abstract
 **Thesis:** Israel's Ministry of Education (Chief Scientist's office) is publicly funding ideologically-driven "activist pedagogy" — a rebranding chain from "radical pedagogy" → "critical pedagogy" → "activist pedagogy" → "critical thinking" → "active citizenship" — that treats Zionism as structural oppression and positions crises as opportunities for political mobilization.
 **Key findings:**
