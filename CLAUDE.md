@@ -26,7 +26,7 @@ When Zvi says `Chron`, he means the one-minute Python scheduler/checker process 
 - No build tools, no dependencies
 
 ## Deployment
-- GitHub Pages: `aosshalem-dev/education-minisite`
+- GitHub Pages: `zvi-shalem/education-minisite`
 - Serve from `docs/` folder
 - `docs/index.html` = copy of root `index.html`
 - `docs/*.pdf` = source documents for linking
@@ -55,7 +55,7 @@ education-minisite/
 ## Cross-Project Interfaces
 
 ### Produces
-- Site: https://aosshalem-dev.github.io/education-minisite/ — Maoist pedagogy / activist pedagogy research
+- Site: https://zvi-shalem.github.io/education-minisite/ — Maoist pedagogy / activist pedagogy research
 - Primary source citations (UNESCO, critical pedagogy) reusable by other research projects
 
 ### Consumes
@@ -64,7 +64,7 @@ education-minisite/
 - Linked FROM דירוג_ערים research tab (inbound traffic)
 
 ### Shared Infrastructure
-- GitHub Pages (aosshalem-dev/education-minisite)
+- GitHub Pages (zvi-shalem/education-minisite)
 
 ### Conceptual Links
 - Part of the research ecosystem alongside דירוג_ערים, progressive_rosetta_stone, israel_science_academy
