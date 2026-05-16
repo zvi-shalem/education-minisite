@@ -1,5 +1,18 @@
 # Education Minisite — "המדענית הראשית מממנת פדגוגיה מאואיסטית"
 
+## Universal Latest-State Gate (Mandatory)
+
+Before creating, editing, regenerating, deploying, or sending any user-visible artifact, first establish the latest human-visible state. This applies to pages, documents, decks, images, editors, exports, datasets, apps, and any deliverable with versions or parallel pipelines.
+
+Required pre-flight:
+1. Search recent Telegram/project history for the latest URLs, build tokens, file names, deployed links, screenshots, and user corrections. Use `tg_messages.db` when the state may have been discussed in chat.
+2. Read the project status/handoff files if present: `SUBPROJECTS_STATUS.md`, `CURRENT_TASK.md`, `README.md`, `work_log.md`, and domain-specific indexes.
+3. Inspect the live/deployed/user-visible artifact itself when a URL or editor exists. Do not rely only on local generators, cached files, `*_overrides.json`, or worker assumptions.
+4. State the source of truth and latest version in your plan or worker brief before starting implementation. If workers are used, the worker task must include that source of truth and explicitly forbid stale forks.
+5. If the latest version is unclear, stop and ask. Do not fork from a guessed or convenient version.
+
+Conflict rule: the artifact the human can currently see or edit wins over local derivative pipelines unless the human explicitly says otherwise. Every hourly consolidation for an active workstream must update the relevant status/handoff file with the current latest version, source of truth, and next step.
+
 ## Terminology: Chron
 
 When Zvi says `Chron`, he means the one-minute Python scheduler/checker process for reminders and scheduled deliveries: the loop that checks due `pending_actions`, daily digests, and reminder jobs once per minute, then fires Telegram/email actions. Timing is minute-granular: an item scheduled for `HH:MM:SS` is expected to fire on the next Chron tick after that time, usually around the next minute, not exactly on the second. Treat `Chron` as the agreed name for that per-minute reminders scheduler; do not confuse it with general chronology or calendar events.
