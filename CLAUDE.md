@@ -13,6 +13,8 @@ Required pre-flight:
 
 Conflict rule: the artifact the human can currently see or edit wins over local derivative pipelines unless the human explicitly says otherwise. Every hourly consolidation for an active workstream must update the relevant status/handoff file with the current latest version, source of truth, and next step.
 
+Predecessor responsibility: the session that did the work must leave the handoff. Before refresh, shutdown, or context switch, it must write whether the workstream is finished, blocked, or in progress; the exact latest version/build/URL/file; the source of truth; what was sent to humans; what remains; and whether workers are still running. A new session must first classify the inherited state as either `clean handoff` or `crash/unclear handoff`. If it is crash/unclear, assume nothing: inspect status files, recent chat history, git status, worker state, and live artifacts before touching work. The new session should not have to reconstruct normal state from scratch; if it must, treat that as recovery from a failed predecessor handoff and repair the handoff immediately.
+
 ## Terminology: Chron
 
 When Zvi says `Chron`, he means the one-minute Python scheduler/checker process for reminders and scheduled deliveries: the loop that checks due `pending_actions`, daily digests, and reminder jobs once per minute, then fires Telegram/email actions. Timing is minute-granular: an item scheduled for `HH:MM:SS` is expected to fire on the next Chron tick after that time, usually around the next minute, not exactly on the second. Treat `Chron` as the agreed name for that per-minute reminders scheduler; do not confuse it with general chronology or calendar events.
